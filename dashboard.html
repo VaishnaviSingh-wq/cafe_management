@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Dashboard</h1>
+    <p>Total Menu Items: {{ total_menu_items }}</p>
+    <p>Total Orders: {{ total_orders }}</p>
+    <p>Total Revenue: ₹{{ "%.2f"|format(total_revenue) }}</p>
+
+    <a href="{{ url_for('menu') }}">Menu</a> |
+    <a href="{{ url_for('orders') }}">Orders</a> |
+    <a href="{{ url_for('new_order') }}">Create Order</a>
+</body>
+</html>

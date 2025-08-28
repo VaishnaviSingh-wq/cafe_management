@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu</title>
+</head>
+<body>
+    <h1>Menu</h1>
+    <a href="{{ url_for('add_menu') }}">Add Menu Item</a><br><br>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr><th>ID</th><th>Name</th><th>Price</th></tr>
+        {% for item in menu_items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>₹{{ "%.2f"|format(item.price) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</body>
+</html>
